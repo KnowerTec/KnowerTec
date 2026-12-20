@@ -1,0 +1,73 @@
+.Article{
+	display: inline-block;
+	margin: 50px 450px 70px;
+	width: 900px;
+	height: 200px;
+	overflow: auto;
+	object-fit: contain;
+	border: 5px outset #ddd;
+}
+.Tecnico-e-Ingeniero > img{
+	float: left;
+	width: 100px;
+	padding-right: 5px;
+}
+.Tecnico-e-Ingeniero > p{
+	margin-bottom: 10px;
+	padding-top: 10px;
+}
+/*Resposive design*/
+@media only screen and (max-width: 1380px){
+	.Article{
+		margin-left: 100px;
+		width: 850px;
+	}
+	.Tecnico-e-Ingeniero > p{
+		font-size: 20px;
+	}
+	.Tecnico-e-Ingeniero--active{
+		font-size: 20px;
+	}
+}
+@media only screen and (max-width: 1366px){
+	.Article{
+		margin-left: 150px;
+		width: 950px;
+	}
+@media only screen and (max-width: 1360px){
+	.Article{
+		margin-left: 250px;
+	}
+}
+@media only screen and (max-width: 1280px){
+	.Article{
+		margin-left: 200px;
+		width: 850px;
+	}
+@media only screen and (max-width: 1024px){
+	.Article{
+		margin-left: 100px;
+	}
+}
+@media only screen and (max-width: 971px){
+	.Article{
+		margin-left: 50px;
+		width: 700px;
+	}
+}
+@media only screen and (max-width: 800px){
+	.Article{
+		width: 555px;
+		margin-left: 0;
+	}
+}
+@media only screen and (max-width: 696px){
+	.Article{
+		width: 450px;
+	}
+}
+@media only screen and (max-width: 471px){
+	.Article{
+		width: 400px;
+	}
+}

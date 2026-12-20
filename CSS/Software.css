@@ -1,0 +1,10 @@
+table{
+	margin: 20px 100px;
+}
+td{
+	border: 5px inset #000;
+	font-size: 50px;
+}
+img{
+	width: 350px;
+}

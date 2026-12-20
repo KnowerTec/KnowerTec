@@ -1,0 +1,92 @@
+/*Estilos generales*/
+body{
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f4f4f4;
+    overflow: hidden;
+}
+/*Titulo*/
+.Titulo{
+    font-size: 50px;
+    text-align: center;
+}
+#name{
+    margin-left: 350px;
+}
+/*Estilos del formulario de comentarios*/
+#feedback{
+    margin: 25px 700px;
+    height: 10vh;
+}
+.Botón{
+    background: #28e;
+    font-size: 15px;
+    text-align: center;
+    padding: 5px 15px;
+    margin-left: 925px;
+    box-shadow: 5px 5px 2px 0 #000;
+    cursor: pointer;
+}
+.Botón:hover{
+   box-shadow: 15px 15px 5px #000;
+   font-size: 20px;
+}
+.Comentarios{
+    margin-left: 20px;
+}
+input, textarea{
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    margin: 5px 20px;
+    border: 1px solid #ddd;
+}
+div{
+     box-shadow: 3px 3px 5px 0 #000;
+}
+/*Resposive design*/
+@media only screen and (max-width: 1500px){
+    #name{
+        margin-left: 150px;
+    }
+    #feedback{
+    margin: 5px 500px;
+    }
+    .Botón{
+    margin-left: 700px;
+    }
+}
+@media only screen and (max-width: 1300px){
+    #name{
+        margin-left: 100px;
+    }
+    #feedback{
+        margin-left: 350px;
+    }
+    .Botón{
+        margin-left: 600px;
+    }
+}
+@media only screen and (max-width: 1247px){
+    #name{
+        margin-left: 50px;
+    }
+    .Botón{
+        margin-left: 560px;
+    }
+}
+@media only screen and (max-width: 1197px){
+    #name{
+        margin-left: 5px;
+    }
+    #email{
+        margin-left: 5px;
+    }
+    #feedback{
+        margin-left: 5px;
+    }
+    .Botón{
+        margin-left: 5px;
+        margin-right: 50px;
+    }
+}

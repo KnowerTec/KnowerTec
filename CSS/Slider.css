@@ -1,0 +1,62 @@
+/*Estilo base para todos los elementos*/
+* {
+    margin: 0;
+    padding: 0;
+    font-family: lato;
+}
+/*Contenedor del slider*/
+.slider-frame {
+    width: 500px;
+    height: auto;
+    margin: 50px auto 0;
+    overflow: hidden;
+}
+/*Lista de imágenes en el slider*/
+.slider-frame ul {
+    display: flex;
+    width: calc(450px * 17); /*Ajusta el número de imágenes (450px * 17)*/
+    padding: 0;
+    margin: 0;
+    animation: slide 35s linear infinite; /*Tiempo de animación proporcional*/
+}
+/*Estilo para cada imagen dentro del slider*/
+.slider-frame li {
+    width: 450px; /*Ajusta al tamaño de la imagen*/
+    list-style: none;
+}
+/*Estilo para las imágenes del slider*/
+.slider-frame img {
+    width: 100%; /*Se adapta al tamaño del contenedor*/
+}
+/*Animación de deslizamiento*/
+@keyframes slide {
+    0% {margin-left: 0;}
+    5.88% {margin-left: -450px;}   /*1/17 = 5.88%*/
+    11.76% {margin-left: -900px;}
+    17.64% {margin-left: -1350px;}
+    23.52% {margin-left: -1800px;}
+    29.4% {margin-left: -2250px;}
+    35.28% {margin-left: -2700px;}
+    41.16% {margin-left: -3150px;}
+    47.04% {margin-left: -3600px;}
+    52.92% {margin-left: -4050px;}
+    58.8% {margin-left: -4500px;}
+    64.68% {margin-left: -4950px;}
+    70.56% {margin-left: -5400px;}
+    76.44% {margin-left: -5850px;}
+    82.32% {margin-left: -6300px;}
+    88.2% {margin-left: -6750px;}
+    94.08% {margin-left: -7200px;}
+    100% {margin-left: -7650px;} /*Última imagen*/
+}
+/*Resonposive design*/
+@media only screen and (max-width: 540px){
+    .slider-frame{
+        margin-left: 10px;
+    }
+}
+@media only screen and (max-width: 430px){
+    .slider-frame{
+        display: none;
+    }
+}

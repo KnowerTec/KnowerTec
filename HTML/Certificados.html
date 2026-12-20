@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="shortcut icon" href="../Imagenes/Pc-Knower.png">
+      <link rel="stylesheet" type="text/css" href="../CSS/Certificados.css">
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+      <title>Cursos Finalizados</title>
+  </head>
+<body>
+    <h1 class="Titulo1">Certificados</h1>
+    <!--Curso de Hardware-->
+    <div class="Contenedor__Primera-Fila">
+        <h2 class="Titulo2">Curso de Hardware <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoHardware">
+        <input type="text" id="nombreHardware" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoHardware', 'nombreHardware');">Descargar</button>
+    </div>
+    <!--Curso de Software-->
+    <div class="Contenedor__Primera-Fila">
+        <h2 class="Titulo2">Curso de Software <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoSoftware">
+        <input type="text" id="nombreSoftware" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoSoftware', 'nombreSoftware');">Descargar</button>
+    </div>
+    <!--Curso de Word-->
+    <div class="Contenedor__Primera-Fila">
+        <h2 class="Titulo2">Curso de Word <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoWord">
+        <input type="text" id="nombreWord" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoWord', 'nombreWord');">Descargar</button>
+    </div>
+    <!--Curso de PowerPoint-->
+    <div class="Contenedor__Segunda-Fila">
+        <h2 class="Titulo2">Curso de PowerPoint <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoPowerPoint">
+        <input type="text" id="nombrePowerPoint" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoPowerPoint', 'nombrePowerPoint');">Descargar</button>
+    </div>
+    <!--Curso de Excel-->
+    <div class="Contenedor__Segunda-Fila--Excel">
+        <h2 class="Titulo2">Curso de Excel <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoExcel">
+        <input type="text" id="nombreExcel" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoExcel', 'nombreExcel');">Descargar</button>
+    </div>
+    <!--Curso de Access-->
+    <div class="Contenedor__Segunda-Fila--Access">
+        <h2 class="Titulo2">Curso de Access <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoAccess">
+        <input type="text" id="nombreAccess" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoAccess', 'nombreAccess');">Descargar</button>
+    </div>
+    <!--Curso de Publisher-->
+    <div class="Contenedor__Tercera-Fila">
+        <h2 class="Titulo2">Curso de Publisher <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoPublisher">
+        <input type="text" id="nombrePublisher" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoPublisher', 'nombrePublisher');">Descargar</button>
+    </div>
+    <!--Curso de Project-->
+    <div class="Contenedor__Tercera-Fila">
+        <h2 class="Titulo2">Curso de Project <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoProject">
+        <input type="text" id="nombreProject" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoProject', 'nombreProject');">Descargar</button>
+    </div>
+    <!--Curso de CMD-->
+    <div class="Contenedor__Tercera-Fila--CMD">
+        <h2 class="Titulo2">Curso de CMD <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoCMD">
+        <input type="text" id="nombreHTML" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoCMD', 'nombreCMD');">Descargar</button>
+    </div>
+   <!--Curso de Bases de Datos-->
+    <div class="Contenedor__Tercera-Fila--BD">
+        <h2 class="Titulo2">Curso de Bases de Datos <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoBD">
+        <input type="text" id="nombreBD" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoBD', 'nombreBD');">Descargar</button>
+    </div>
+    <!--Curso de HTML-->
+    <div class="Contenedor__Cuarta-Fila">
+        <h2 class="Titulo2">Curso de HTML <br><b>(Intermedio)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoHTML">
+        <input type="text" id="nombreHTML" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoHTML', 'nombreHTML');">Descargar</button>
+    </div>
+    <!--Curso de CSS-->
+    <div class="Contenedor__Cuarta-Fila">
+        <h2 class="Titulo2">Curso de CSS <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoCSS">
+        <input type="text" id="nombreCSS" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoCSS', 'nombreCSS');">Descargar</button>
+    </div>
+    <!--Curso de JavaScript-->
+    <div class="Contenedor__Cuarta-Fila">
+        <h2 class="Titulo2">Curso de JavaScript <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoJs">
+        <input type="text" id="nombreJs" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoJs', 'nombreJs');">Descargar</button>
+    </div> 
+    <!--Curso de PHP-->
+    <div class="Contenedor__Quinta-Fila">
+        <h2 class="Titulo2">Curso de PHP <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoPHP">
+        <input type="text" id="nombrePHP" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoPHP', 'nombrePHP');">Descargar</button>
+    </div> 
+    <!--Curso de Python-->
+    <div class="Contenedor__Quinta-Fila">
+        <h2 class="Titulo2">Curso de Python <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoPython">
+        <input type="text" id="nombrePython" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoPython', 'nombrePython');">Descargar</button>
+    </div> 
+    <!--Curso de Java-->
+    <div class="Contenedor__Quinta-Fila">
+        <h2 class="Titulo2">Curso de Java <br><b>(Intermedio y Avanzado)</b></h2>
+        <input class="Check-Box" type="checkbox" id="cursoJava">
+        <input type="text" id="nombreJava" placeholder="Ingrese su nombre">
+        <button class="Botón" onclick="Boton('cursoJava', 'nombreJava');">Descargar</button>
+    </div> 
+  </body>
+  <script src="../JavaScript/Descargas.js"></script>
+</html>
