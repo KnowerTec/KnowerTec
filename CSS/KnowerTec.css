@@ -1,0 +1,515 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    overflow-x: hidden;
+}
+/* ==========================================================================
+   VARIABLES GLOBALES Y RESET (KnowerTec.css)
+   ========================================================================== */
+:root {
+    --bg-main: #0f172a;          /* Azul oscuro pizarra (fondo general) */
+    --bg-surface: #1e293b;       /* Superficie de tarjetas y menús */
+    --bg-dropdown: #162033;      /* Fondo de submenús desplegables */
+    --accent: #38bdf8;           /* Azul cian tecnológico */
+    --accent-hover: #0ea5e9;     /* Azul cian intenso para hover */
+    --danger: #f43f5e;           /* Rojo coral para advertencias */
+    --text-primary: #f8fafc;     /* Blanco suave para títulos/enlaces */
+    --text-secondary: #cbd5e1;   /* Gris claro para párrafos */
+    --border-subtle: rgba(148, 163, 184, 0.18);
+    --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   MENÚ DE NAVEGACIÓN Y SUBMENÚS DESPLEGABLES (Menú-Resposive.css)
+   ========================================================================== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Escritorio --- */
+.Navegador {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.Menú-horizontal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 74px;
+}
+
+.Imagen {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.Imagen:hover {
+    transform: scale(1.06);
+}
+
+.Menú-horizontal > li {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.Menú-horizontal > li > a {
+    padding: 10px 18px;
+    font-weight: 500;
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    border-radius: 8px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.Menú-horizontal > li > a:hover,
+.Menú-horizontal > li:hover > a {
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.1);
+}
+
+/* Indicador de flecha para menús desplegables */
+.Lista__Menú-horizontal--Cursos > a::after,
+.Lista__Menú-horizontal--Tutoriales > a::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: var(--transition);
+}
+
+.Lista__Menú-horizontal--Cursos:hover > a::after,
+.Lista__Menú-horizontal--Tutoriales:hover > a::after {
+    transform: rotate(-135deg) translateY(-1px);
+}
+
+/* Contenedores tipo Mega-Menú desplegable */
+.Contenedor--Cursos,
+.Contenedor--Tutoriales {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(14px);
+    background-color: var(--bg-dropdown);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(190px, 1fr));
+    gap: 12px 24px;
+    min-width: 440px;
+
+    /* Oculto por defecto */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.Lista__Menú-horizontal--Cursos:hover .Contenedor--Cursos,
+.Lista__Menú-horizontal--Cursos:focus-within .Contenedor--Cursos,
+.Lista__Menú-horizontal--Tutoriales:hover .Contenedor--Tutoriales,
+.Lista__Menú-horizontal--Tutoriales:focus-within .Contenedor--Tutoriales {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Enlaces internos de los submenús */
+.Menú-vertical--Pc,
+.Menú-vertical--Programación {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.Lista__Menú-vertical--Pc a,
+.Lista__Menú-vertical--Promación a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.Lista__Menú-vertical--Pc a:hover,
+.Lista__Menú-vertical--Promación a:hover {
+    color: var(--text-primary);
+    background: rgba(56, 189, 248, 0.12);
+    border-left-color: var(--accent);
+    transform: translateX(4px);
+}
+
+/* --- Menú Móvil / Tablet (oculto en escritorio) --- */
+.Menú {
+    display: none;
+}
+
+/* ==========================================================================
+   SLIDER DE CURSOS (Slider.css)
+   ========================================================================== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.slider-frame {
+    width: 100%;
+    height: 320px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.slider-frame ul {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: calc(17 * 100%);
+    animation: slide-courses 51s infinite ease-in-out;
+}
+
+.slider-frame:hover ul {
+    animation-play-state: paused;
+}
+
+.slider-frame li {
+    width: calc(100% / 17);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.slider-frame img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes slide-courses {
+    0%, 4%       { transform: translateX(0%); }
+    5.88%, 9.88% { transform: translateX(-5.882%); }
+    11.76%, 15.76% { transform: translateX(-11.764%); }
+    17.64%, 21.64% { transform: translateX(-17.647%); }
+    23.52%, 27.52% { transform: translateX(-23.529%); }
+    29.41%, 33.41% { transform: translateX(-29.411%); }
+    35.29%, 39.29% { transform: translateX(-35.294%); }
+    41.17%, 45.17% { transform: translateX(-41.176%); }
+    47.05%, 51.05% { transform: translateX(-47.058%); }
+    52.94%, 56.94% { transform: translateX(-52.941%); }
+    58.82%, 62.82% { transform: translateX(-58.823%); }
+    64.70%, 68.70% { transform: translateX(-64.705%); }
+    70.58%, 74.58% { transform: translateX(-70.588%); }
+    76.47%, 80.47% { transform: translateX(-76.470%); }
+    82.35%, 86.35% { transform: translateX(-82.352%); }
+    88.23%, 92.23% { transform: translateX(-88.235%); }
+    94.11%, 98%    { transform: translateX(-94.117%); }
+    100%           { transform: translateX(0%); }
+}
+
+/* ==========================================================================
+   VIDEO INTRODUCTORIO (Video.css)
+   ========================================================================== */
+.Intro {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    display: block;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+    background-color: #000;
+}
+
+/* ==========================================================================
+   ARTÍCULO DE PRESENTACIÓN PERSONAL (Articulo.css)
+   ========================================================================== */
+.Article {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-lg);
+}
+
+.Article section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.Tecnico-e-Ingeniero {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.Tecnico-e-Ingeniero img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    flex-shrink: 0;
+}
+
+.Tecnico-e-Ingeniero p,
+.Tecnico-e-Ingeniero--active {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+.Tecnico-e-Ingeniero--active {
+    padding: 20px 24px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ==========================================================================
+   RECOMENDACIONES DE HARDWARE (Recomendación.css)
+   ========================================================================== */
+.Tamaño-de-Tarjetas-Madre,
+.Shopping-Pc {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+}
+
+.Tamaño-de-Tarjetas-Madre:hover,
+.Shopping-Pc:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-4px);
+}
+
+.Tamaño-de-Tarjetas-Madre img,
+.Shopping-Pc img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.Tamaño-de-Tarjetas-Madre img:hover,
+.Shopping-Pc img:hover {
+    transform: scale(1.02);
+}
+
+.Tamaño-de-Tarjetas-Madre p,
+.Shopping-Pc p {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+}
+
+/* Lista de advertencias */
+.Recomendacion {
+    background: linear-gradient(145deg, rgba(244, 63, 94, 0.08), var(--bg-surface));
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-lg);
+}
+
+.Recomendacion h2 {
+    color: var(--danger);
+    font-size: 1.55rem;
+    margin-bottom: 24px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.Recomendacion ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+}
+
+.Lista__Recomendacion {
+    background: rgba(15, 23, 42, 0.65);
+    border-left: 3px solid var(--danger);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.Lista__Recomendacion:hover {
+    background: rgba(244, 63, 94, 0.12);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (TABLETS Y MÓVILES)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .Navegador {
+        display: none;
+    }
+
+    .Menú {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .Imagen-Pequeña {
+        height: 44px;
+        width: auto;
+    }
+
+    .Contenedor__Pequeño {
+        width: 100%;
+    }
+
+    .Menú__Pequeño {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .Menú__Pequeño > li {
+        position: relative;
+    }
+
+    .Menú__Pequeño > li > a {
+        display: block;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        transition: var(--transition);
+    }
+
+    .Menú__Pequeño > li:hover > a,
+    .Menú__Pequeño > li:focus-within > a {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+
+    /* Submenús desplegables en móvil */
+    .Contenidor__Pequeño--Cursos,
+    .Contenidor__Pequeño--Tutoriales {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(90vw, 320px);
+        background: var(--bg-dropdown);
+        border: 1px solid var(--border-subtle);
+        border-top: 3px solid var(--accent);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        box-shadow: var(--shadow-lg);
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 1001;
+    }
+
+    .Lista__Pequeña--Cursos:hover .Contenidor__Pequeño--Cursos,
+    .Lista__Pequeña--Cursos:focus-within .Contenidor__Pequeño--Cursos,
+    .Lista__Pequeña--Tutoriales:hover .Contenidor__Pequeño--Tutoriales,
+    .Lista__Pequeña--Tutoriales:focus-within .Contenidor__Pequeño--Tutoriales {
+        display: flex;
+    }
+
+    .Tecnico-e-Ingeniero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .Tamaño-de-Tarjetas-Madre,
+    .Shopping-Pc {
+        grid-template-columns: 1fr;
+    }
+
+    .slider-frame {
+        height: 220px;
+    }
+}
