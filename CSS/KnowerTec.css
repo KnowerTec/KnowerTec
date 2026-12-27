@@ -53,155 +53,150 @@ ul {
     list-style: none;
 }
 
-/* ==========================================================================
-   MENÚ DE NAVEGACIÓN Y SUBMENÚS DESPLEGABLES (Menú-Resposive.css)
-   ========================================================================== */
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(15, 23, 42, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+
+/* =========================================
+   MENÚ PRINCIPAL
+========================================= */
+
+.content,
+.content * {
+    box-sizing: border-box;
 }
 
-/* --- Escritorio --- */
-.Navegador {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
+.content {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 20px;
+    background: var(--bg-main, white);
 
-.Menú-horizontal {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 74px;
-}
 
-.Imagen {
-    height: 46px;
-    width: auto;
-    object-fit: contain;
-    transition: var(--transition);
-}
-
-.Imagen:hover {
-    transform: scale(1.06);
-}
-
-.Menú-horizontal > li {
     position: relative;
-    height: 100%;
-    display: flex;
-    align-items: center;
+    z-index: 100;
 }
 
-.Menú-horizontal > li > a {
-    padding: 10px 18px;
-    font-weight: 500;
-    font-size: 0.96rem;
-    color: var(--text-secondary);
-    border-radius: 8px;
-    transition: var(--transition);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
+/* BOTÓN MÓVIL OCULTO EN ESCRITORIO */
 
-.Menú-horizontal > li > a:hover,
-.Menú-horizontal > li:hover > a {
-    color: var(--accent);
-    background: rgba(56, 189, 248, 0.1);
-}
-
-/* Indicador de flecha para menús desplegables */
-.Lista__Menú-horizontal--Cursos > a::after,
-.Lista__Menú-horizontal--Tutoriales > a::after {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg) translateY(-2px);
-    transition: var(--transition);
-}
-
-.Lista__Menú-horizontal--Cursos:hover > a::after,
-.Lista__Menú-horizontal--Tutoriales:hover > a::after {
-    transform: rotate(-135deg) translateY(-1px);
-}
-
-/* Contenedores tipo Mega-Menú desplegable */
-.Contenedor--Cursos,
-.Contenedor--Tutoriales {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(14px);
-    background-color: var(--bg-dropdown);
-    border: 1px solid var(--border-subtle);
-    border-top: 3px solid var(--accent);
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    padding: 20px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(190px, 1fr));
-    gap: 12px 24px;
-    min-width: 440px;
-
-    /* Oculto por defecto */
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: var(--transition);
-}
-
-.Lista__Menú-horizontal--Cursos:hover .Contenedor--Cursos,
-.Lista__Menú-horizontal--Cursos:focus-within .Contenedor--Cursos,
-.Lista__Menú-horizontal--Tutoriales:hover .Contenedor--Tutoriales,
-.Lista__Menú-horizontal--Tutoriales:focus-within .Contenedor--Tutoriales {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* Enlaces internos de los submenús */
-.Menú-vertical--Pc,
-.Menú-vertical--Programación {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.Lista__Menú-vertical--Pc a,
-.Lista__Menú-vertical--Promación a {
-    display: block;
-    padding: 10px 14px;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    border-radius: 8px;
-    border-left: 2px solid transparent;
-    transition: var(--transition);
-}
-
-.Lista__Menú-vertical--Pc a:hover,
-.Lista__Menú-vertical--Promación a:hover {
-    color: var(--text-primary);
-    background: rgba(56, 189, 248, 0.12);
-    border-left-color: var(--accent);
-    transform: translateX(4px);
-}
-
-/* --- Menú Móvil / Tablet (oculto en escritorio) --- */
-.Menú {
+#menu-movil {
     display: none;
 }
 
+.icono-menu {
+    display: none;
+}
+
+/* CONTENEDOR DEL MENÚ */
+
+.Menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* =========================================
+   CURSOS Y TUTORIALES
+========================================= */
+
+.menu-item {
+    position: relative;
+}
+
+.Conexion-grande {
+    display: block;
+    padding: 12px 16px;
+
+    color: #1676E5;
+    font-size: 17px;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+    border-radius: 6px;
+}
+
+.Conexion-grande::-webkit-details-marker {
+    display: none;
+}
+
+.Conexion-grande::marker {
+    content: "";
+}
+
+.Conexion-grande::after {
+    content: " ▼";
+    font-size: 10px;
+}
+
+.Conexion-grande:hover,
+.menu-item[open] > .Conexion-grande {
+    background: var(--bg-dropdown, #e8f1fc);
+}
+
+/* =========================================
+   SUBMENÚS
+========================================= */
+
+.submenu {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 230px;
+    padding: 8px 0;
+
+    background: var(--bg-main, white);
+    border-radius: 7px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+    z-index: 200;
+}
+
+.menu-item[open] > .submenu {
+    display: block;
+}
+
+.submenu a {
+    display: block;
+    padding: 12px 16px;
+
+    color: #1676E5;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.submenu a:hover {
+    background: var(--bg-dropdown, #e8f1fc);
+}
+
+/* =========================================
+   ENLACES DIRECTOS
+========================================= */
+
+.MeHo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.MeHo a {
+    display: block;
+    padding: 12px 14px;
+
+    color: #1676E5;
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 6px;
+}
+
+.MeHo a:hover {
+    background: var(--bg-dropdown, #e8f1fc);
+}
 /* ==========================================================================
    SLIDER DE CURSOS (Slider.css)
    ========================================================================== */
@@ -274,20 +269,6 @@ main {
     88.23%, 92.23% { transform: translateX(-88.235%); }
     94.11%, 98%    { transform: translateX(-94.117%); }
     100%           { transform: translateX(0%); }
-}
-
-/* ==========================================================================
-   VIDEO INTRODUCTORIO (Video.css)
-   ========================================================================== */
-.Intro {
-    width: 100%;
-    max-width: 920px;
-    margin: 0 auto;
-    display: block;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-lg);
-    background-color: #000;
 }
 
 /* ==========================================================================
@@ -422,83 +403,7 @@ main {
    DISEÑO RESPONSIVE (TABLETS Y MÓVILES)
    ========================================================================== */
 @media (max-width: 900px) {
-    .Navegador {
-        display: none;
-    }
-
-    .Menú {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 12px 16px;
-        gap: 10px;
-    }
-
-    .Imagen-Pequeña {
-        height: 44px;
-        width: auto;
-    }
-
-    .Contenedor__Pequeño {
-        width: 100%;
-    }
-
-    .Menú__Pequeño {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .Menú__Pequeño > li {
-        position: relative;
-    }
-
-    .Menú__Pequeño > li > a {
-        display: block;
-        padding: 8px 14px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--text-secondary);
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 8px;
-        transition: var(--transition);
-    }
-
-    .Menú__Pequeño > li:hover > a,
-    .Menú__Pequeño > li:focus-within > a {
-        color: var(--accent);
-        border-color: var(--accent);
-    }
-
-    /* Submenús desplegables en móvil */
-    .Contenidor__Pequeño--Cursos,
-    .Contenidor__Pequeño--Tutoriales {
-        position: absolute;
-        top: calc(100% + 6px);
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(90vw, 320px);
-        background: var(--bg-dropdown);
-        border: 1px solid var(--border-subtle);
-        border-top: 3px solid var(--accent);
-        border-radius: var(--radius-md);
-        padding: 14px;
-        box-shadow: var(--shadow-lg);
-        display: none;
-        flex-direction: column;
-        gap: 8px;
-        z-index: 1001;
-    }
-
-    .Lista__Pequeña--Cursos:hover .Contenidor__Pequeño--Cursos,
-    .Lista__Pequeña--Cursos:focus-within .Contenidor__Pequeño--Cursos,
-    .Lista__Pequeña--Tutoriales:hover .Contenidor__Pequeño--Tutoriales,
-    .Lista__Pequeña--Tutoriales:focus-within .Contenidor__Pequeño--Tutoriales {
-        display: flex;
-    }
-
+    
     .Tecnico-e-Ingeniero {
         flex-direction: column;
         text-align: center;
@@ -511,5 +416,116 @@ main {
 
     .slider-frame {
         height: 220px;
+    }
+}
+@media (max-width: 800px) {
+
+    .content {
+        min-height: 65px;
+        padding: 10px 15px;
+        justify-content: flex-start;
+    }
+
+    /* IMAGEN PARA ABRIR EL MENÚ */
+
+    .icono-menu {
+        display: flex;
+        background-image: url("../Imagenes/Pc-Knower.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        align-items: center;
+        justify-content: center;
+        width: 75px;
+        height: 75px;
+        cursor: pointer;
+    }
+
+    .icono-menu img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* MENÚ VERTICAL */
+
+    .Menu {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 260px;
+        max-width: 85vw;
+
+        padding: 10px;
+
+        background: var(--bg-main, white);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+
+        align-items: stretch;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    /* ABRIR MENÚ */
+
+    #menu-movil:checked ~ .Menu {
+        display: flex;
+    }
+
+    /* OPCIONES PRINCIPALES */
+
+    .menu-item {
+        width: 100%;
+    }
+
+    .Conexion-grande {
+        padding: 13px;
+        font-size: 16px;
+    }
+
+    /* SUBMENÚ HACIA LA DERECHA */
+
+    .submenu {
+        top: 0;
+        left: 100%;
+
+        min-width: 210px;
+    }
+
+    .submenu a {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* ENLACES DIRECTOS EN VERTICAL */
+
+    .MeHo {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+    }
+
+    .MeHo a {
+        width: 100%;
+        padding: 13px;
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .Menu {
+        width: 230px;
+    }
+
+    .submenu {
+        min-width: 190px;
     }
 }

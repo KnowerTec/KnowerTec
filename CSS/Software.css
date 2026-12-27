@@ -1,10 +1,198 @@
-table{
-	margin: 20px 100px;
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-td{
-	border: 5px inset #000;
-	font-size: 50px;
+
+body {
+    background: #f2f5fa;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    padding: 35px 20px;
 }
-img{
-	width: 350px;
+
+/* =====================================
+   CONTENEDOR DE LOS CURSOS
+===================================== */
+
+table {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 22px;
+    table-layout: fixed;
+}
+
+td {
+    width: 33.33%;
+    padding: 22px 15px;
+    background: #fff;
+    border: 2px solid #dce5f5;
+    border-radius: 12px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 19px;
+    font-weight: bold;
+    color: #164b9b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+/* =====================================
+   EFECTOS DE LAS TARJETAS
+===================================== */
+
+td:hover {
+    transform: translateY(-7px);
+    border-color: #48e;
+    box-shadow: 0 10px 22px rgba(0, 60, 150, .16);
+}
+
+/* =====================================
+   IMÁGENES
+===================================== */
+
+td img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: 150px;
+    object-fit: contain;
+    margin: 15px auto 0;
+    transition: transform .3s ease;
+}
+
+td:hover img {
+    transform: scale(1.06);
+}
+
+/* =====================================
+   ENLACES
+===================================== */
+
+td a {
+    display: block;
+    text-decoration: none;
+    outline-offset: 4px;
+}
+/* Navegación entre páginas */
+.Navegacion-Paginas {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botones de navegación */
+.Boton-Navegacion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    background: #164b9b;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.Boton-Navegacion:hover {
+    background: #286bd0;
+    transform: translateY(-3px);
+}
+
+/* Botón de inicio */
+.Boton-Inicio {
+    background: #2875c7;
+}
+/* =====================================
+   TABLETAS
+===================================== */
+
+@media screen and (max-width: 800px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    table {
+        border-spacing: 12px;
+    }
+
+    td {
+        padding: 18px 10px;
+        font-size: 16px;
+    }
+
+    td img {
+        max-width: 140px;
+        height: 125px;
+    }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media screen and (max-width: 550px) {
+
+    table {
+        border-spacing: 8px;
+    }
+
+    td {
+        padding: 15px 5px;
+        font-size: 14px;
+    }
+
+    td img {
+        max-width: 100px;
+        height: 100px;
+    }
+    .Navegacion-Paginas {
+        gap: 6px;
+    }
+
+    .Boton-Navegacion {
+        padding: 10px 12px;
+        font-size: 12px;
+        gap: 5px;
+    }
+}
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media screen and (max-width: 360px) {
+
+    table {
+        border-spacing: 5px;
+    }
+
+    td {
+        padding: 10px 3px;
+        font-size: 12px;
+    }
+
+    td img {
+        max-width: 75px;
+        height: 80px;
+    }
 }

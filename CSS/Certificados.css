@@ -1,58 +1,281 @@
-.Titulo1{
-	text-align: center;
-}
-.Titulo2{
-	display: inline-block;
-	margin-left: 20px;
-}
-.Check-Box{
-	width: 15px;
-	height: 15px;
-}
-.Contenedor__Primera-Fila{
-	margin: 20px;
-	padding-left: 75px;
-	display: inline-block;
-}
-.Contenedor__Segunda-Fila{
-	margin: 20px;
-	padding-left: 75px;
-	display: inline-block;
-}
-.Contenedor__Segunda-Fila--Excel{
-	display: inline-block;
-	padding-left: 75px;
-}
-.Contenedor__Segunda-Fila--Access{
-	display: inline-block;
-	padding-left: 75px;
-}
-.Contenedor__Tercera-Fila{
-	margin: 20px;
-	padding-left: 75px;
-	display: inline-block;
-}
-.Contenedor__Tercera-Fila--CMD{
-	display: inline-block;
-	padding-left: 75px;
-}
-.Contenedor__Tercera-Fila--BD{
-	display: inline-block;
-	float: right;
-	padding-right: 90px;
 
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.Contenedor__Cuarta-Fila{
-	margin: 20px;
-	padding-left: 75px;
-	display: inline-block;
+
+body {
+    min-height: 100vh;
+    padding: 35px 25px;
+    background: #f2f5fa;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
 }
-.Contenedor__Quinta-Fila{
-	margin: 20px;
-	padding-left: 75px;
-	display: inline-block;
+
+/* ========================================
+   TÍTULO PRINCIPAL
+======================================== */
+
+.Titulo1 {
+    margin-bottom: 35px;
+    text-align: center;
+    color: #164b9b;
+    font-size: 34px;
+    font-weight: bold;
 }
-.Botón{
-	display: block;
-	cursor: pointer;
+
+/* ========================================
+   CONTENEDORES DE CERTIFICADOS
+======================================== */
+
+.Contenedor__Primera-Fila,
+.Contenedor__Segunda-Fila,
+.Contenedor__Segunda-Fila--Excel,
+.Contenedor__Segunda-Fila--Access,
+.Contenedor__Tercera-Fila,
+.Contenedor__Tercera-Fila--CMD,
+.Contenedor__Tercera-Fila--BD,
+.Contenedor__Cuarta-Fila,
+.Contenedor__Quinta-Fila {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 190px;
+    margin: 0 auto 22px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background: #fff;
+    border: 2px solid #dce5f5;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+.Contenedor__Primera-Fila:hover,
+.Contenedor__Segunda-Fila:hover,
+.Contenedor__Segunda-Fila--Excel:hover,
+.Contenedor__Segunda-Fila--Access:hover,
+.Contenedor__Tercera-Fila:hover,
+.Contenedor__Tercera-Fila--CMD:hover,
+.Contenedor__Tercera-Fila--BD:hover,
+.Contenedor__Cuarta-Fila:hover,
+.Contenedor__Quinta-Fila:hover {
+    transform: translateY(-5px);
+    border-color: #48e;
+    box-shadow: 0 10px 22px rgba(0, 60, 150, 0.15);
+}
+
+/* ========================================
+   TÍTULOS DE CADA CURSO
+======================================== */
+
+.Titulo2 {
+    color: #164b9b;
+    font-size: 21px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.Titulo2 b {
+    color: #555;
+    font-size: 16px;
+}
+
+/* ========================================
+   CASILLAS DE VERIFICACIÓN
+======================================== */
+
+.Check-Box {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #164b9b;
+}
+
+/* ========================================
+   CAMPO PARA INGRESAR EL NOMBRE
+======================================== */
+
+input[type="text"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+
+    background: #f9fbff;
+    color: #222;
+    font-size: 15px;
+
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-color: #48e;
+    box-shadow: 0 0 0 3px rgba(68, 136, 238, 0.15);
+}
+
+input[type="text"]::placeholder {
+    color: #888;
+}
+
+/* ========================================
+   BOTÓN DE DESCARGA
+======================================== */
+
+.Botón {
+    min-width: 140px;
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #164b9b;
+    color: #fff;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.Botón:hover {
+    background: #2868c7;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(22, 75, 155, 0.25);
+}
+
+.Botón:active {
+    transform: scale(0.97);
+}
+
+/* ========================================
+   TABLETAS
+======================================== */
+
+@media (min-width: 600px) {
+    body {
+        padding: 35px 30px;
+    }
+
+    .Contenedor__Primera-Fila,
+    .Contenedor__Segunda-Fila,
+    .Contenedor__Segunda-Fila--Excel,
+    .Contenedor__Segunda-Fila--Access,
+    .Contenedor__Tercera-Fila,
+    .Contenedor__Tercera-Fila--CMD,
+    .Contenedor__Tercera-Fila--BD,
+    .Contenedor__Cuarta-Fila,
+    .Contenedor__Quinta-Fila {
+        min-height: 210px;
+        padding: 25px 35px;
+    }
+}
+
+/* ========================================
+   ESCRITORIO
+======================================== */
+
+@media (min-width: 900px) {
+    .Contenedor__Primera-Fila,
+    .Contenedor__Segunda-Fila,
+    .Contenedor__Segunda-Fila--Excel,
+    .Contenedor__Segunda-Fila--Access,
+    .Contenedor__Tercera-Fila,
+    .Contenedor__Tercera-Fila--CMD,
+    .Contenedor__Tercera-Fila--BD,
+    .Contenedor__Cuarta-Fila,
+    .Contenedor__Quinta-Fila {
+        min-height: 180px;
+        display: grid;
+        grid-template-columns: 1fr 40px 1.2fr 150px;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .Titulo2 {
+        font-size: 20px;
+    }
+
+    input[type="text"] {
+        max-width: 100%;
+    }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 599px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .Titulo1 {
+        font-size: 27px;
+        margin-bottom: 25px;
+    }
+
+    .Contenedor__Primera-Fila,
+    .Contenedor__Segunda-Fila,
+    .Contenedor__Segunda-Fila--Excel,
+    .Contenedor__Segunda-Fila--Access,
+    .Contenedor__Tercera-Fila,
+    .Contenedor__Tercera-Fila--CMD,
+    .Contenedor__Tercera-Fila--BD,
+    .Contenedor__Cuarta-Fila,
+    .Contenedor__Quinta-Fila {
+        min-height: 0;
+        padding: 22px 15px;
+        gap: 13px;
+    }
+
+    .Titulo2 {
+        font-size: 19px;
+    }
+
+    .Titulo2 b {
+        font-size: 15px;
+    }
+
+    input[type="text"] {
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    .Botón {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+.Botón:focus-visible,
+input:focus-visible {
+    outline: 2px solid #2868c7;
+    outline-offset: 3px;
 }

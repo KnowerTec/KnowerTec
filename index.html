@@ -1,159 +1,92 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="author" content="Knower Tec">
-    <meta name="description" content="Comparte y aprende conocimientos de tecnología, hardware, software, desarrollo web, programación y herramientas digitales con Knowledge.">
-    <meta name="keywords" content="Knower Tec, tecnología, hardware, software, desarrollo web, programación, cursos, tutoriales">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="Imagenes/Pc-Knower.png" type="image/png">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content="Knower Tec">
+        <meta name="description" content="Comparte y aprende conocimientos de tecnología, hardware, software, desarrollo web, programación y herramientas digitales con Knowledge.">
+        <meta name="keywords" content="Knower Tec, tecnología, hardware, software, desarrollo web, programación, cursos, tutoriales">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="Imagenes/Pc-Knower.png" type="image/png">
+        <link rel="stylesheet" href="CSS/KnowerTec.css">
 
-    <!-- Se conservan las hojas de estilo originales -->
-    <link rel="stylesheet" href="CSS/Menú-Resposive.css">
-    <link rel="stylesheet" href="CSS/Slider.css">
-    <link rel="stylesheet" href="CSS/Articulo.css">
-    <link rel="stylesheet" href="CSS/Recomendación.css">
-    <link rel="stylesheet" href="CSS/Video.css">
-    <link rel="stylesheet" href="CSS/KnowerTec.css">
-
-    <title>Knower Tec</title>
-</head>
-
-<body>
+        <title>Knower Tec</title>
+    </head>
     <header>
-        <!-- Menú horizontal para pantallas grandes -->
-        <nav class="Navegador" aria-label="Navegación principal">
-            <ul class="Menú-horizontal">
-                <li class="Lista__Menú-horizontal">
-                    <a href="index.html" aria-label="Ir al inicio de Knowledge">
-                        <img class="Imagen" src="Imagenes/Pc-Knower.png" alt="Logo de Knowledge">
+        <!-- MENÚ PRINCIPAL -->
+        <nav class="content" aria-label="Menú principal">
+
+            <!-- BOTÓN DEL MENÚ MÓVIL -->
+            <input type="checkbox" id="menu-movil">
+
+            <label for="menu-movil" class="icono-menu"></label>
+
+            <!-- CONTENIDO DEL MENÚ -->
+            <div class="Menu">
+                <div class="MeHo">
+                    <a href="https://knowertec.github.io/Knowledge/">
+                        Knowledge
                     </a>
-                </li>
+                </div>
+                <!-- MENÚ: CURSOS -->
+                <details class="menu-item">
+                    <summary class="Conexion-grande">
+                        Cursos
+                    </summary>
 
-                <li class="Lista__Menú-horizontal--Cursos">
-                    <a href="#" aria-haspopup="true">Cursos</a>
-                    <div class="Contenedor--Cursos">
-                        <ul class="Menú-vertical--Pc">
-                            <li class="Lista__Menú-vertical--Pc"><a href="HTML/Hardware.html">Hardware</a></li>
-                            <li class="Lista__Menú-vertical--Pc"><a href="HTML/Software.html">Software</a></li>
-                        </ul>
-
-                        <ul class="Menú-vertical--Programación">
-                            <li class="Lista__Menú-vertical--Promación"><a href="HTML/Desarrollo-Web.html">Desarrollo Web</a></li>
-                            <li class="Lista__Menú-vertical--Promación"><a href="HTML/Lenguajes-de-Programación.html">Lenguajes de Programación</a></li>
-                        </ul>
-
-                        <ul class="Menú-vertical--Programación">
-                            <li class="Lista__Menú-vertical--Promación"><a href="HTML/Ofimática.html">Ofimática</a></li>
-                            <li class="Lista__Menú-vertical--Promación"><a href="https://youtu.be/DSH_qA8zQQg" target="_blank" rel="noopener noreferrer">Bases de Datos</a></li>
-                        </ul>
-
-                        <ul class="Menú-vertical--Programación">
-                            <li class="Lista__Menú-vertical--Promación"><a href="https://youtu.be/eNuVPtfjI7E?si=bwb-fHsxqV8SlFU" target="_blank" rel="noopener noreferrer">CMD</a></li>
-                            <li class="Lista__Menú-vertical--Promación"><a href="HTML/Edición.html">Edición</a></li>
-                        </ul>
+                    <div class="submenu">
+                        <a href="HTML/Cursos/Hardware.html">Hardware</a>
+                        <a href="HTML/Cursos/Software.html">Software</a>
+                        <a href="HTML/Cursos/Desarrollo-Web.html">Desarrollo Web</a>
+                        <a href="HTML/Cursos/Lenguajes-de-Programación.html">Lenguajes de programación</a>
+                        <a href="HTML/Cursos/Ofimática.html">Ofimática</a>
+                        <a href="https://www.youtube.com/watch?v=jLf-tTazp2A">Base de Datos</a>
+                        <a href="HTML/Cursos/Comandos.html">CMD</a>
                     </div>
-                </li>
+                </details>
 
-                <li class="Lista__Menú-horizontal--Tutoriales">
-                    <a href="#" aria-haspopup="true">Tutoriales</a>
-                    <div class="Contenedor--Tutoriales">
-                        <ul class="Menú-vertical--Pc">
-                            <li class="Lista__Menú-vertical--Pc"><a href="HTML/Tutoriales-Hardware.html">Hardware</a></li>
-                            <li class="Lista__Menú-vertical--Pc"><a href="HTML/Tutoriales-Software.html">Software</a></li>
-                        </ul>
+                <!-- MENÚ: TUTORIALES -->
+                <details class="menu-item">
+                    <summary class="Conexion-grande">
+                        Tutoriales
+                    </summary>
 
-                        <ul class="Menú-vertical--Programación">
-                            <li class="Lista__Menú-vertical--Promación"><a href="HTML/Tutoriales-Google.html">Google</a></li>
-                            <li class="Lista__Menú-vertical--Promación"><a href="HTML/Tutoriales-DW.html">Desarrollo Web</a></li>
-                        </ul>
-
-                        <ul class="Menú-vertical--Programación">
-                            <li class="Lista__Menú-vertical--Promación">
-                                <a href="https://www.youtube.com/watch?v=osnM9tgqUf4&amp;list=PLsKY5WLwEIoHuG5J5TmiKT8CiDIIxFwCZ" target="_blank" rel="noopener noreferrer">Ingeniería de Software</a>
-                            </li>
-                        </ul>
+                    <div class="submenu">
+                        <a href="HTML/Tutoriales/Tutoriales-Hardware.html">Hardware</a>
+                        <a href="HTML/Tutoriales/Tutoriales-Software.html">Software</a>
+                        <a href="HTML/Tutoriales/Tutoriales-Google.html">Google</a>
+                        <a href="HTML/Tutoriales/Tutoriales-DW.html">Desarrollo Web</a>
+                        <a href="HTML/Tutoriales/Tutoriales-Ofimática.html">Ofimática</a>
+                        <a href="https://www.youtube.com/watch?v=VJVXRNLX04A&list=PLsKY5WLwEIoHuG5J5TmiKT8CiDIIxFwCZ&pp=sAgC">
+                            Ingeniería de Software
+                        </a>
                     </div>
-                </li>
+                </details>
 
-                <li class="Lista__Menú-horizontal">
-                    <a href="https://www.youtube.com/channel/UCOPbYCreaP8OEY57UmQqCrA" target="_blank" rel="noopener noreferrer">Contenido Extra</a>
-                </li>
-                <li class="Lista__Menú-horizontal">
-                    <a href="HTML/Certificados.html" target="_blank" rel="noopener noreferrer">Certificados</a>
-                </li>
-                <li class="Lista__Menú-horizontal">
-                    <a href="HTML/Opiniones.html" target="_blank" rel="noopener noreferrer">Opiniones</a>
-                </li>
-            </ul>
-        </nav>
+                <!-- ENLACES DIRECTOS -->
+                <div class="MeHo">
 
-        <!-- Menú para tablets y móviles -->
-        <div class="Menú">
-            <a href="index.html" aria-label="Ir al inicio de Knowledge">
-                <img class="Imagen-Pequeña" src="Imagenes/Pc-Knower.png" alt="Logo de Knowledge">
-            </a>
+                    <a target="_blank" rel="noopener noreferrer"
+                    href="https://www.youtube.com/channel/UCOPbYCreaP8OEY57UmQqCrA">
+                        Contenido Extra
+                    </a>
 
-            <div class="Contenedor__Pequeño">
-                <nav class="Navegador__Pequeño" aria-label="Navegación móvil">
-                    <ul class="Menú__Pequeño">
-                        <li class="Lista__Pequeña--Cursos">
-                            <a href="#" aria-haspopup="true">Cursos</a>
-                            <div class="Contenidor__Pequeño--Cursos">
-                                <ul class="Menú-vertical--Pc">
-                                    <li class="Lista__Menú-vertical--Pc"><a href="HTML/Hardware.html">Hardware</a></li>
-                                    <li class="Lista__Menú-vertical--Pc"><a href="HTML/Software.html">Software</a></li>
-                                </ul>
+                    <a href="HTML/Certificados.html">
+                        Certificados
+                    </a>
 
-                                <ul class="Menú-vertical--Programación">
-                                    <li class="Lista__Menú-vertical--Promación"><a href="HTML/Desarrollo-Web.html">Desarrollo Web</a></li>
-                                    <li class="Lista__Menú-vertical--Promación"><a href="HTML/Lenguajes-de-Programación.html">Lenguajes de Programación</a></li>
-                                </ul>
+                    <a href="HTML/Opiniones.html">
+                        Opiniones
+                    </a>
 
-                                <ul class="Menú-vertical--Programación">
-                                    <li class="Lista__Menú-vertical--Promación"><a href="HTML/Ofimática.html">Ofimática</a></li>
-                                    <li class="Lista__Menú-vertical--Promación"><a href="https://youtu.be/DSH_qA8zQQg" target="_blank" rel="noopener noreferrer">Bases de Datos</a></li>
-                                </ul>
+                    <a href="HTML/Red.html">
+                        Redes
+                    </a>
 
-                                <ul class="Menú-vertical--Programación">
-                                    <li class="Lista__Menú-vertical--Promación"><a href="https://youtu.be/eNuVPtfjI7E?si=bwb-fHsxqV8SlFU" target="_blank" rel="noopener noreferrer">CMD</a></li>
-                                    <li class="Lista__Menú-vertical--Promación"><a href="HTML/Edición.html">Edición</a></li>
-                                </ul>
-                            </div>
-                        </li>
-
-                        <li class="Lista__Pequeña--Tutoriales">
-                            <a href="#" aria-haspopup="true">Tutoriales</a>
-                            <div class="Contenidor__Pequeño--Tutoriales">
-                                <ul class="Menú-vertical--Pc">
-                                    <li class="Lista__Menú-vertical--Pc"><a href="HTML/Tutoriales-Hardware.html">Hardware</a></li>
-                                    <li class="Lista__Menú-vertical--Pc"><a href="HTML/Tutoriales-Software.html">Software</a></li>
-                                </ul>
-
-                                <ul class="Menú-vertical--Programación">
-                                    <li class="Lista__Menú-vertical--Promación"><a href="HTML/Tutoriales-Google.html">Google</a></li>
-                                    <li class="Lista__Menú-vertical--Promación"><a href="HTML/Tutoriales-DW.html">Desarrollo Web</a></li>
-                                </ul>
-
-                                <ul class="Menú-vertical--Programación">
-                                    <li class="Lista__Menú-vertical--Promación">
-                                        <a href="https://www.youtube.com/watch?v=osnM9tgqUf4&amp;list=PLsKY5WLwEIoHuG5J5TmiKT8CiDIIxFwCZ" target="_blank" rel="noopener noreferrer">Ingeniería de Software</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-
-                        <li class="Lista__Pequeña">
-                            <a href="https://www.youtube.com/channel/UCOPbYCreaP8OEY57UmQqCrA" target="_blank" rel="noopener noreferrer">Contenido Extra</a>
-                        </li>
-                        <li class="Lista__Pequeña"><a href="HTML/Certificados.html" target="_blank" rel="noopener noreferrer">Certificados</a></li>
-                        <li class="Lista__Pequeña"><a href="HTML/Opiniones.html" target="_blank" rel="noopener noreferrer">Opiniones</a></li>
-                    </ul>
-                </nav>
+                </div>
             </div>
-        </div>
+        </nav>
     </header>
-
+    <body>
     <main>
         <!-- Slider de cursos -->
         <section class="slider-frame" aria-label="Imágenes de cursos">
@@ -176,14 +109,6 @@
                 <li><img src="Imagenes/Course/Python.png" alt="Curso de Python"></li>
                 <li><img src="Imagenes/Course/Java.png" alt="Curso de Java"></li>
             </ul>
-        </section>
-
-        <!-- Video introductorio -->
-        <section aria-label="Presentación de Knowledge">
-            <video class="Intro" controls preload="metadata" poster="Imagenes/Pc-Knower.png">
-                <source src="Video/Intro.mp4" type="video/mp4">
-                Tu navegador no puede reproducir este video.
-            </video>
         </section>
 
         <!-- Presentación personal -->
@@ -227,7 +152,5 @@
         </section>
     </main>
 
-    <script src="JavaScript/Recomendación-imagen.js"></script>
-    <script src="JavaScript/Recomendación-imagen-2.js"></script>
 </body>
 </html>

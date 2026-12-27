@@ -1,16 +1,205 @@
-/*Viewport por defecto*/
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-table{
-	margin: 20px 100px;
+
+body {
+    background: #f2f5fa;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 35px 20px;
 }
-td{
-	border: 5px inset #000;
-	font-size: 50px;
+
+/* =====================================
+   CONTENEDOR DE TARJETAS
+===================================== */
+
+table {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 25px;
+    table-layout: fixed;
 }
-img{
-	width: 350px;
+
+/* =====================================
+   TARJETAS
+===================================== */
+
+td {
+    width: 33.33%;
+    height: 230px;
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #dce5f5;
+    border-radius: 15px;
+    text-align: center;
+    vertical-align: middle;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+/* =====================================
+   EFECTOS
+===================================== */
+
+td:hover {
+    transform: translateY(-8px);
+    border-color: #48e;
+    box-shadow: 0 12px 25px rgba(0, 60, 150, .16);
+}
+
+/* =====================================
+   ENLACES
+===================================== */
+
+td a {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    outline-offset: 5px;
+}
+
+/* =====================================
+   LOGOTIPOS
+===================================== */
+
+td img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: 170px;
+    object-fit: contain;
+    transition: transform .3s ease;
+}
+
+td:hover img {
+    transform: scale(1.1);
+}
+
+/* Navegación entre páginas */
+.Navegacion-Paginas {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botones de navegación */
+.Boton-Navegacion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    background: #164b9b;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.Boton-Navegacion:hover {
+    background: #286bd0;
+    transform: translateY(-3px);
+}
+
+/* Botón de inicio */
+.Boton-Inicio {
+    background: #2875c7;
+}
+
+/* =====================================
+   TABLETAS
+===================================== */
+
+@media screen and (max-width: 800px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    table {
+        border-spacing: 15px;
+    }
+
+    td {
+        height: 190px;
+        padding: 15px;
+    }
+
+    td img {
+        max-width: 145px;
+        height: 140px;
+    }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media screen and (max-width: 550px) {
+
+    table {
+        border-spacing: 10px;
+    }
+
+    td {
+        height: 145px;
+        padding: 10px;
+    }
+
+    td img {
+        max-width: 105px;
+        height: 110px;
+    }
+}
+
+    .Navegacion-Paginas {
+        gap: 6px;
+    }
+
+    .Boton-Navegacion {
+        padding: 10px 12px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media screen and (max-width: 360px) {
+
+    table {
+        border-spacing: 6px;
+    }
+
+    td {
+        height: 115px;
+        padding: 5px;
+    }
+
+    td img {
+        max-width: 80px;
+        height: 90px;
+    }
 }
