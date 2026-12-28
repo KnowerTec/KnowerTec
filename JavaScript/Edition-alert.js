@@ -1,0 +1,1 @@
+alert("Bienvenido, aún no hay contenido en esta area, te recomiendo que esperes.")
