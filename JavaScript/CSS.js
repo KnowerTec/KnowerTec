@@ -1,1 +1,1 @@
-alert("Bienvenido, aún no hay contenido en esta area, te recomiendo que esperes.");
+alert("Bienvenido, aún no hay contenido del curso CSS en esta area, te recomiendo que esperes.");
